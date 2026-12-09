@@ -1,0 +1,86 @@
+/* Base style shared by every calculator button */
+.calc-btn {
+  height: 64px;
+  border: none;
+  border-radius: 18px;
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.12s ease,
+    filter 0.15s ease,
+    box-shadow 0.12s ease;
+}
+
+.calc-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+/* Click animation: button presses down */
+.calc-btn:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.calc-btn:focus-visible {
+  outline: 2px solid #ff9f5a;
+  outline-offset: 2px;
+}
+
+/* Number buttons: dark blue-grey */
+.btn-number {
+  background-color: #2d344f;
+}
+
+/* Operator buttons: muted blue-grey with orange symbols */
+.btn-operator {
+  background-color: #3f4866;
+  color: #ff9f5a;
+  font-size: 1.6rem;
+}
+
+/* Highlight the operator that is waiting for the next number */
+.btn-operator.is-active {
+  background-color: #4d5779;
+  box-shadow: inset 0 0 0 2px #ff9f5a;
+}
+
+/* Clear button: purple / pink */
+.btn-clear {
+  background-color: #a5578a;
+  font-weight: 600;
+}
+
+/* Delete button: dark transparent */
+.btn-delete {
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Equals button: coral / orange */
+.btn-equals {
+  background-color: #f2765a;
+  font-size: 1.6rem;
+}
+
+@media (max-width: 360px) {
+  .calc-btn {
+    height: 56px;
+    border-radius: 16px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-btn {
+    transition: none;
+  }
+}

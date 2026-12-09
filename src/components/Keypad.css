@@ -1,0 +1,17 @@
+/* Responsive 4-column keypad grid */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Buttons that take up two columns (C and 0) */
+.keypad .span-two {
+  grid-column: span 2;
+}
+
+@media (max-width: 360px) {
+  .keypad {
+    gap: 10px;
+  }
+}

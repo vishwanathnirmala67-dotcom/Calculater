@@ -1,0 +1,58 @@
+/* Full-screen rose background with the calculator centered */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* Dark navy calculator card */
+.calculator {
+  width: 100%;
+  max-width: 360px;
+  background-color: #1d2235;
+  border-radius: 28px;
+  padding: 24px 20px 22px;
+  box-shadow:
+    0 24px 48px rgba(40, 18, 28, 0.35),
+    0 6px 14px rgba(40, 18, 28, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: card-in 0.45s ease-out;
+}
+
+.calculator-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #ffffff;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Small phones: slightly tighter card */
+@media (max-width: 360px) {
+  .calculator {
+    padding: 20px 14px 18px;
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator {
+    animation: none;
+  }
+}
