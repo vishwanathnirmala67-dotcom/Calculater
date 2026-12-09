@@ -8,20 +8,12 @@ const MAX_DIGITS = 16
 const OPERATORS = ['+', '-', '*', '/']
 
 function App() {
-  // Number currently shown on the second (big) line of the display
   const [currentValue, setCurrentValue] = useState('0')
-  // Number stored before an operator was pressed, e.g. "45" in "45 +"
   const [previousValue, setPreviousValue] = useState(null)
-  // Operator waiting to be applied: "+", "-", "*", "/" or null
   const [operator, setOperator] = useState(null)
-  // Text shown on the first (small) line of the display
   const [history, setHistory] = useState('')
-  // When true, the next digit replaces currentValue instead of being appended
   const [overwrite, setOverwrite] = useState(false)
-  // True after an invalid calculation such as dividing by zero
   const [isError, setIsError] = useState(false)
-
-  // C button: reset everything to the starting state
   function clearAll() {
     setCurrentValue('0')
     setPreviousValue(null)
@@ -31,9 +23,7 @@ function App() {
     setIsError(false)
   }
 
-  // Number buttons 0-9
   function handleNumber(digit) {
-    // After an error, start a fresh calculation with the pressed digit
     if (isError) {
       clearAll()
       setCurrentValue(digit)
